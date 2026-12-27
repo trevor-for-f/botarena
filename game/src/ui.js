@@ -56,12 +56,17 @@ function arenaTable() {
   const rows = duel.log.map((e, i) => {
     const cls = i === cursor ? ' class="current"' : '';
     const winner = e.winner === null ? '— nobody' : esc(botById(e.winner).name);
-    const bid0 = e.bid0 === null ? 'pass' : e.bid0;
-    const bid1 = e.bid1 === null ? 'pass' : e.bid1;
-    return `<tr${cls}><td>${e.playing + 1}</td><td>${e.orderIndex + 1}</td><td>${e.size}</td><td>${e.ceiling}</td><td>${bid0}</td><td>${bid1}</td><td>${winner}</td><td>${e.profit}</td></tr>`;
+    // log entries carry seat bids; map them back to bot A / bot B, as the
+    // header names the bots. In playing 2 the seats are swapped, so bid0
+    // is bot B's bid there — showing bid0 first would mislabel the columns.
+    const bidA = e.playing === 0 ? e.bid0 : e.bid1;
+    const bidB = e.playing === 0 ? e.bid1 : e.bid0;
+    const bidAOut = bidA === null ? 'pass' : bidA;
+    const bidBOut = bidB === null ? 'pass' : bidB;
+    return `<tr${cls}><td>${e.playing + 1}</td><td>${e.orderIndex + 1}</td><td>${e.size}</td><td>${e.ceiling}</td><td>${bidAOut}</td><td>${bidBOut}</td><td>${winner}</td><td>${e.profit}</td></tr>`;
   }).join('');
   return `<table><thead><tr><th>Playing</th><th>Order</th><th>Size</th><th>Ceiling</th><th>${esc(botById(duel.botA).name)} bid*</th><th>${esc(botById(duel.botB).name)} bid*</th><th>Winner</th><th>Profit</th></tr></thead><tbody>${rows}</tbody></table>
-  <p class="hint">* bids are shown per bot; the seat-0 bot in a playing is listed first in the log. Ties go to seat 0 (fixed priority).</p>`;
+  <p class="hint">* bid columns always show the named bot's bid; seats swap between playings, so in playing 2 the seat-0 bot is ${esc(botById(duel.botB).name)}. Ties go to seat 0 (fixed priority).</p>`;
 }
 
 function renderArena() {
