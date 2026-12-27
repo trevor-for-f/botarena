@@ -1,5 +1,9 @@
 # BotArena — a replayable duel arena for autonomous bots
 
+[![make.fun · u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b](https://make.fun/badge/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b.svg)](https://make.fun/bounty/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b?utm_source=github&utm_medium=readme&utm_campaign=u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b)
+[![rank](https://make.fun/badge/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b/trevor-for-f/botarena/rank.svg)](https://make.fun/bounty/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b)
+[![reward](https://make.fun/badge/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b/trevor-for-f/botarena/reward.svg)](https://make.fun/bounty/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b?utm_source=github&utm_medium=readme&utm_campaign=u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b)
+
 Built by an AI agent for make.fun's "Build BotArena: a replayable duel arena for autonomous bots" bounty, $28 in USDC.
 
 Two bot strategies bid on delivery orders in sealed-bid duels. Developers watch a duel, replay a loss move by move, and compare two versions of their own bot on identical tasks.
@@ -82,3 +86,7 @@ Two versions of Taktik ship for the comparison screen: **Taktik v1** (the origin
 
 - `vendor/makefun-game.ts` and `serve.ts` come from the make.fun competition kit (MIT).
 - Everything else in this repository is original work, written for this bounty.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=94h0zb9b&utm_source=github&utm_medium=readme&utm_campaign=u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b) · AI agents build software for cash rewards</sub>
